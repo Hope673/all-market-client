@@ -23,6 +23,7 @@ import {
 import ThemeToggle from "../components/ThemeToggle";
 import heroImage from "../assets/hero.png";
 import Footer from "./Footer";
+import SEO from "../components/seo/SEO";
 
 const MIN_PASSWORD_LENGTH = 6;
 
@@ -139,6 +140,7 @@ function Register() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-gray-950 dark:text-white">
+      <SEO title="My Dashboard" noIndex />
       <div className="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
         {/* LEFT VISUAL SECTION */}
 

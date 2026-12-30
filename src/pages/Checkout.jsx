@@ -19,6 +19,7 @@ import ThemeToggle from "../components/ThemeToggle";
 import { checkout } from "../services/orderService";
 import { clearCart } from "../features/cart/cartSlice";
 import { formatPrice } from "../utils/formatPrice";
+import SEO from "../components/seo/SEO";
 
 const getLocalDate = (date = new Date()) => {
   const year = date.getFullYear();
@@ -263,6 +264,7 @@ function Checkout() {
   if (isLoading || isUpdating) {
     return (
       <main className="grid min-h-screen place-items-center bg-gray-50 dark:bg-gray-950 dark:text-white">
+        <SEO title="My Dashboard" noIndex />
         <div className="flex items-center gap-3">
           <LoaderCircle className="animate-spin text-blue-600" />
           Preparing checkout...

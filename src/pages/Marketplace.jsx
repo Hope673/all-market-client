@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import {
   Search,
   SlidersHorizontal,
@@ -8,6 +8,7 @@ import {
   RefreshCw,
   ArrowRight,
 } from "lucide-react";
+import SEO from "../components/seo/SEO";
 import Footer from "./Footer";
 import ShopNavbar from "../components/shop/ShopNavbar";
 import ProductCard from "../components/shop/ProductCard";
@@ -39,6 +40,9 @@ function Marketplace() {
     changePage,
     resetFilters,
     retry,
+    canonicalPath,
+    noIndex,
+    getPageHref,
   } = useMarketplace();
 
   const activeFilters = [
@@ -64,6 +68,20 @@ function Marketplace() {
 
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white">
+      <SEO
+        title={
+          filters.category
+            ? `Buy ${filters.category} Online in Nigeria`
+            : "Shop Online in Nigeria"
+        }
+        description={
+          filters.category
+            ? `Discover ${filters.category} products from independent sellers across Nigeria on All Market.`
+            : "Shop electronics, fashion, home essentials and more from independent sellers across Nigeria."
+        }
+        canonicalPath={canonicalPath}
+        noIndex={noIndex}
+      />
       <ShopNavbar
         cartCount={cartCount}
         search={searchInput}

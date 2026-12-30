@@ -21,6 +21,7 @@ function ProductCard({ product }) {
             src={getImageUrl(product.images?.[0])}
             alt={product.name}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
             onError={(e) => {
               e.currentTarget.style.visibility = "hidden";

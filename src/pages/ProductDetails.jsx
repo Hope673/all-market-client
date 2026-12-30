@@ -16,12 +16,17 @@ import {
   ShieldCheck,
   LoaderCircle,
 } from "lucide-react";
-
 import { getProduct } from "../services/productService";
 import { addToCart } from "../features/cart/cartSlice";
 import { formatPrice } from "../utils/formatPrice";
 import ProductReviews from "../components/reviews/ProductReviews";
 import WishlistButton from "../components/wishlist/WishlistButton";
+import SEO from "../components/seo/SEO";
+import StructuredData from "../components/seo/StructuredData";
+import {
+  createProductSchema,
+  createBreadcrumbSchema,
+} from "../utils/structuredData";
 function ProductDetails() {
   const { id } = useParams();
 
@@ -160,6 +165,31 @@ function ProductDetails() {
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-8 text-gray-900 dark:bg-gray-950 dark:text-white">
+      <SEO
+        title={product.name}
+        description={product.description?.slice(0, 160)}
+        image={getImageUrl(product.images?.[0])}
+        type="product"
+      />
+
+      <StructuredData data={createProductSchema(product)} />
+
+      <StructuredData
+        data={createBreadcrumbSchema([
+          {
+            name: "Home",
+            path: "/",
+          },
+          {
+            name: "Marketplace",
+            path: "/shop",
+          },
+          {
+            name: product.name,
+            path: `/product/${product._id}`,
+          },
+        ])}
+      />
       <div className="mx-auto max-w-6xl">
         {/* BACK NAVIGATION */}
         <Link

@@ -5,6 +5,9 @@ import ThemeToggle from "../components/ThemeToggle";
 import { getProductCategories } from "../services/productService";
 import { motion, useReducedMotion } from "framer-motion";
 import Footer from "./Footer";
+import SEO from "../components/seo/SEO";
+import StructuredData from "../components/seo/StructuredData";
+import { organizationSchema, websiteSchema } from "../utils/structuredData";
 import {
   ArrowRight,
   ShoppingBag,
@@ -260,6 +263,13 @@ function Landing() {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-white text-slate-900 transition-colors dark:bg-gray-950 dark:text-slate-100">
+      <SEO
+        title="Buy and Sell Online in Nigeria"
+        description="All Market connects independent sellers and buyers across Nigeria. Discover products, create your online store and shop conveniently."
+      />
+
+      <StructuredData data={organizationSchema} />
+      <StructuredData data={websiteSchema} />
       {/* NAVBAR */}
       <nav className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/95">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5 lg:px-8">

@@ -1,8 +1,16 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "https://all-market-api.onrender.com/api/seo/sitemap.xml"
+    },
+    {
+      "source": "/sitemaps/:file",
+      "destination": "https://all-market-api.onrender.com/api/seo/sitemaps/:file"
+    },
+    {
       "source": "/api/:path*",
-      "destination": "https://YOUR-BACKEND.onrender.com/api/:path*"
+      "destination": "https://all-market-api.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",

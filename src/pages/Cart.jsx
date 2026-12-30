@@ -20,6 +20,7 @@ import {
 } from "../features/cart/cartSlice";
 
 import { formatPrice } from "../utils/formatPrice";
+import SEO from "../components/seo/SEO";
 
 function Cart() {
   const dispatch = useDispatch();
@@ -40,6 +41,7 @@ function Cart() {
   if (isLoading) {
     return (
       <main className="grid min-h-screen place-items-center bg-gray-50 dark:bg-gray-950 dark:text-white">
+        <SEO title="My Dashboard" noIndex />
         <div className="flex items-center gap-3">
           <LoaderCircle className="animate-spin text-blue-600" />
           Loading your cart...

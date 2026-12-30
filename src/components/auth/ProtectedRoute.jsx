@@ -9,7 +9,11 @@ function ProtectedRoute({ allowedRoles }) {
   const location = useLocation();
 
   if (!isInitialized) {
-    return <div>Loading All Market...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-white">
+        Loading All Market...
+      </div>
+    );
   }
 
   if (!isAuthenticated || !user) {

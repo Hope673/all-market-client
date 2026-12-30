@@ -14,7 +14,7 @@ import {
   LayoutDashboard,
   AlertCircle,
 } from "lucide-react";
-
+import SEO from "../../components/seo/SEO";
 import { getPublicShop } from "../../services/shopService";
 import ThemeToggle from "../../components/ThemeToggle";
 import Footer from "../Footer";
@@ -130,6 +130,13 @@ function PublicShop() {
 
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
+      <SEO
+        title={`Shop ${shop.name}`}
+        description={
+          shop.description?.slice(0, 160) ||
+          `Explore products available from ${shop.name} on All Market.`
+        }
+      />
       {/* NAVIGATION */}
 
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
